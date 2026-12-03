@@ -7,6 +7,9 @@ node_modules/
 dist/
 build/
 .netlify/
+*.tsbuildinfo
+apps/web/vite.config.js
+apps/web/vite.config.d.ts
 
 # Environment / secrets — never commit real values
 .env
