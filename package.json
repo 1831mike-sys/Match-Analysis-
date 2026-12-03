@@ -1,0 +1,21 @@
+{
+  "name": "1831m-team-intelligence",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cloud-based VEX Robotics AI behaviour & tactical intelligence platform (1831M Team Intelligence)",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web",
+    "lint": "npm run lint --workspace=apps/web",
+    "test": "npm test --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspace=apps/web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

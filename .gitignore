@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+dist/
+build/
+.netlify/
+
+# Environment / secrets — never commit real values
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Video / media — never commit recordings
+*.mp4
+*.mov
+*.avi
+*.mkv
+media/
+recordings/
+video-segments/
+
+# Model weights / caches — too large for git, documented in models/MODEL_DOCUMENTATION.md instead
+models/weights/
+*.pt
+*.onnx
+*.pth
+*.safetensors
+.cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Test / coverage output
+coverage/
+.nyc_output/

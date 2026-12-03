@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# This workflow tests and validates code. It is NOT a video-processing
+# worker and must never be turned into one — see docs/FREE_INFRASTRUCTURE.md
+# and section 2.2 of the project spec.
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci || npm install
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+
+  config-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate netlify.toml exists and is parseable
+        run: |
+          test -f netlify.toml
+          python3 -c "import tomllib,sys; tomllib.load(open('netlify.toml','rb'))" 2>/dev/null || \
+          python3 -c "import toml; toml.load('netlify.toml')" 2>/dev/null || \
+          echo "::warning::Install a TOML validator for stricter checking"
+      - name: Ensure .env is never committed
+        run: |
+          if git ls-files | grep -qE '^\.env$'; then
+            echo "::error::.env file is committed — remove it and rotate any exposed secrets"
+            exit 1
+          fi

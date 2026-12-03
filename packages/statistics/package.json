@@ -1,0 +1,6 @@
+{
+  "name": "@1831m/statistics",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Placeholder for shared statistics helpers (movement distance/speed, zone occupancy) used by the behaviour worker. Implemented in Milestone 7 — see workers/behaviour/README.md."
+}

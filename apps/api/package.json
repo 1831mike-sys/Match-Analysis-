@@ -1,0 +1,13 @@
+{
+  "name": "@1831m/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^2.8.1",
+    "typescript": "^5.5.4"
+  }
+}

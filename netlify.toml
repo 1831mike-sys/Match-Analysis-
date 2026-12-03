@@ -1,0 +1,22 @@
+[build]
+  base = "apps/web"
+  command = "npm install && npm run build"
+  publish = "apps/web/dist"
+  functions = "apps/api/netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# SPA fallback so client-side routing (react-router) works on refresh/deep links
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[functions]
+  node_bundler = "esbuild"

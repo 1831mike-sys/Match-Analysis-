@@ -1,0 +1,8 @@
+{
+  "name": "@1831m/shared-types",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Canonical TypeScript types shared between the web app and any future TS workers. Currently mirrored manually in apps/web/src/lib/types.ts — see src/index.ts for the plan to de-duplicate.",
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}
